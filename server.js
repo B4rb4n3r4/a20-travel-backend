@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const bookingsRoutes = require('./routes/bookings');
 require('dotenv').config();
 
 const app = express();
@@ -23,8 +24,13 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+
 // Start server
 app.listen(PORT, () => {
   console.log(`🚀 A20 Travel Server running on port ${PORT}`);
   console.log(`🗄️ Database: ${process.env.SUPABASE_URL || 'Not configured'}`);
 });
+
+
+// Routes
+app.use('/api/bookings', bookingsRoutes);
